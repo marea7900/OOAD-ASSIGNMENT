@@ -2,5 +2,5 @@ package model;
 
 public interface InterestAccount {
 
-    void calculateInterest();
+    double calculateInterest();
 }
