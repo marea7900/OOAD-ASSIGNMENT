@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+   <children>
+      <AnchorPane layoutY="1.0" prefHeight="400.0" prefWidth="600.0">
+         <children>
+            <Label layoutX="59.0" layoutY="129.0" prefHeight="26.0" prefWidth="105.0" text="username">
+               <font>
+                  <Font name="System Italic" size="12.0" />
+               </font>
+            </Label>
+            <Label layoutX="59.0" layoutY="174.0" prefHeight="13.0" prefWidth="71.0" text="password">
+               <font>
+                  <Font name="System Italic" size="12.0" />
+               </font>
+            </Label>
+            <PasswordField fx:id="passwordField" layoutX="130.0" layoutY="170.0" />
+            <Label layoutX="116.0" layoutY="6.0" prefHeight="18.0" prefWidth="168.0" text="BANKING SYSTEM">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font>
+            </Label>
+            <TextField fx:id="userField" layoutX="131.0" layoutY="130.0" />
+            <Button layoutX="174.0" layoutY="225.0" mnemonicParsing="false" onAction="#handleLogin" text="LOGIN" textAlignment="CENTER" textFill="#171818">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

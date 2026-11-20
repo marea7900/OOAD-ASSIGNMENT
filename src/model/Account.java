@@ -1,4 +1,3 @@
-
 package model;
 
 public abstract class Account {
@@ -15,8 +14,10 @@ public abstract class Account {
     }
 
     // Parameterized constructor
-    public Account(int accountNumber, double balance,
-                   String branch, Customer customer) {
+    public Account(int accountNumber,
+                   double balance,
+                   String branch,
+                   Customer customer) {
 
         this.accountNumber = accountNumber;
         this.balance = balance;
@@ -28,39 +29,69 @@ public abstract class Account {
     public void deposit(double amount) {
 
         if (amount > 0) {
+
             balance = balance + amount;
-            System.out.println("Deposit successful.");
+
+            System.out.println(
+                    "Deposit successful."
+            );
+
         } else {
-            System.out.println("Invalid deposit amount.");
+
+            System.out.println(
+                    "Invalid deposit amount."
+            );
         }
     }
 
-    // Getter for balance
+    // Getters
+
     public double getBalance() {
         return balance;
     }
 
-    // Getter for account number
     public int getAccountNumber() {
         return accountNumber;
     }
 
-    // Setter for balance
+    public String getBranch() {
+        return branch;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    // Setters
+
     public void setBalance(double balance) {
         this.balance = balance;
     }
 
-    // Setter for account number
     public void setAccountNumber(int accountNumber) {
         this.accountNumber = accountNumber;
     }
 
+    public void setBranch(String branch) {
+        this.branch = branch;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
     // Display account information
+
     @Override
     public String toString() {
-        return "Account Number: " + accountNumber
-                + "\nBalance: BWP " + balance
-                + "\nBranch: " + branch
-                + "\nCustomer: " + customer;
+
+        return "Account Number: "
+                + accountNumber
+                + "\nBalance: BWP "
+                + balance
+                + "\nBranch: "
+                + branch
+                + "\nCustomer: "
+                + customer;
     }
 }

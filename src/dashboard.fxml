@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+   <children>
+      <AnchorPane prefHeight="402.0" prefWidth="627.0">
+         <children>
+            <Button fx:id="createAccountButton" layoutX="217.0" layoutY="72.0" mnemonicParsing="false" onAction="#handleCREATEACCOUNT" text="CREATE ACCOUNT" />
+            <Button fx:id="depositButton" layoutX="127.0" layoutY="169.0" mnemonicParsing="false" onAction="#handleDEPOSIT" text="DEPOSIT" />
+            <Button fx:id="withdrawalButton" layoutX="352.0" layoutY="169.0" mnemonicParsing="false" onAction="#handleWITHDRAW" text="WITHDRAW" />
+            <Label layoutX="190.0" layoutY="14.0" text="BANKING SYSTEM DASHBOARD" />
+            <Button fx:id="logoutButton" layoutX="245.0" layoutY="257.0" mnemonicParsing="false" onAction="#handleLOGOUT" text="LOGOUT" />
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
