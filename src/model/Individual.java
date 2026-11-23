@@ -21,6 +21,14 @@ public class Individual extends Customer {
         this.surname = surname;
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
     // Implementing the abstract method
     @Override
     public void openAccount() {

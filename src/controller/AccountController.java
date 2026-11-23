@@ -17,8 +17,9 @@ import model.SavingsAccount;
 import model.ChequeAccount;
 import model.InvestmentAccount;
 import model.InterestAccount;
-
+import dao.AccountDAO;
 import java.util.ArrayList;
+import javafx.scene.control.Label;
 
 public class AccountController {
 
@@ -59,6 +60,9 @@ public class AccountController {
     private Button backButton;
 
     @FXML
+    private Label messageLabel;
+
+    @FXML
     public void initialize() {
 
         customerTypeCombo.getItems().addAll(
@@ -71,6 +75,10 @@ public class AccountController {
                 "Cheque Account",
                 "Investment Account"
         );
+
+
+            messageLabel.setText("");
+
     }
     @FXML
     private void handleBACK() {
@@ -95,6 +103,34 @@ public class AccountController {
     private void handleCREATEACCOUNT() {
 
         try {
+
+               messageLabel.setText("");
+
+            if (customerTypeCombo.getValue() == null ||
+                    accountTypeCombo.getValue() == null) {
+
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
+
+                messageLabel.setText(
+                        "Please select customer and account type");
+
+                return;
+            }
+            if (customerIDfield.getText().isEmpty()
+                    || accountNumberfield.getText().isEmpty()
+                    || initialBalancefield.getText().isEmpty()
+                    || branchfield.getText().isEmpty()) {
+
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
+
+                messageLabel.setText(
+                        "Please fill in all required fields");
+
+                return;
+            }
+
 
             int customerID =
                     Integer.parseInt(
@@ -183,15 +219,25 @@ public class AccountController {
 
 
             if (account instanceof InvestmentAccount
-                    && account.getBalance() < 500) {
+                    && balance < 500) {
 
-                System.out.println(
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
+
+                messageLabel.setText(
                         "Investment Account requires minimum balance of P500");
 
                 return;
             }
 
             accounts.add(account);
+            AccountDAO.saveAccount(account);
+
+            messageLabel.setStyle(
+                    "-fx-text-fill: green;");
+
+            messageLabel.setText(
+                    "Account created successfully");
 
             System.out.println();
             System.out.println("================================");
@@ -223,9 +269,11 @@ public class AccountController {
 
         } catch (Exception e) {
 
-            System.out.println(
-                    "ERROR CREATING ACCOUNT"
-            );
+            messageLabel.setStyle(
+                    "-fx-text-fill: red;");
+
+            messageLabel.setText(
+                    "Error creating account");
 
             e.printStackTrace();
         }

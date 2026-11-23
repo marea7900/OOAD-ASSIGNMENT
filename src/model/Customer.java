@@ -19,6 +19,9 @@ public abstract class Customer {
         this.customerType = customerType;
         this.address = address;
     }
+    public int getCustomerID() {
+        return customerID;
+    }
 
     // Abstract method
     public abstract void openAccount();

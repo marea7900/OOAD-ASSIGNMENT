@@ -33,6 +33,8 @@ public class Company extends Customer {
         System.out.println("Company  can open an account.");
     }
 
+
+
     // Display company information
     @Override
     public String toString() {

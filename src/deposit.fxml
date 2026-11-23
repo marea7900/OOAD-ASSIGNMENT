@@ -19,6 +19,7 @@
             <TextField fx:id="accountNumberfield" layoutX="192.0" layoutY="101.0" />
             <Button fx:id="backButton" layoutX="14.0" layoutY="361.0" mnemonicParsing="false" onAction="#handleBACK" text="BACK" />
             <Button fx:id="enterButton" layoutX="342.0" layoutY="101.0" mnemonicParsing="false" onAction="#handleENTER" text="ENTER" />
+            <Label fx:id="messageLabel" layoutX="190.0" layoutY="334.0" text="Accont not found" />
          </children>
       </AnchorPane>
    </children>

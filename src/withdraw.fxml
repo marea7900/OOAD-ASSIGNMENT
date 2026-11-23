@@ -14,11 +14,12 @@
             <TextField fx:id="currentBalancefield" layoutX="209.0" layoutY="97.0" />
             <TextField fx:id="withdrawAmountfield" layoutX="209.0" layoutY="136.0" />
             <TextField fx:id="UpdatedBalancefield" layoutX="229.0" layoutY="178.0" />
-            <Button fx:id="withdrawalButton" layoutX="368.0" layoutY="136.0" mnemonicParsing="false" onAction="#handleConfirmWithdrawal" text="confirm" />
+            <Button fx:id="withdrawalButton" layoutX="368.0" layoutY="136.0" mnemonicParsing="false" onAction="#handleConfirmWithdrawal" text="withdraw" />
             <Label layoutX="110.0" layoutY="67.0" text="AccountNumber" />
             <TextField fx:id="accountNumberfield" layoutX="204.0" layoutY="63.0" />
             <Button fx:id="backButton" layoutX="26.0" layoutY="361.0" mnemonicParsing="false" onAction="#handleBACK" text="BACK" />
             <Button fx:id="enterButton" layoutX="353.0" layoutY="63.0" mnemonicParsing="false" onAction="#handleENTER" text="ENTER" />
+            <Label fx:id="messageLabel" layoutX="130.0" layoutY="274.0" prefHeight="26.0" prefWidth="323.0" text="Label" />
          </children>
       </AnchorPane>
    </children>

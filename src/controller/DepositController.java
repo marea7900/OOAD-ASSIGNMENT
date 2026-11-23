@@ -1,23 +1,27 @@
 package controller;
 
-
+import dao.AccountDAO;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
-import model.Account;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-
-
+import model.Account;
 
 public class DepositController {
+
     @FXML
-    public Button depositButton;
+    private Button depositButton;
+
     @FXML
-    public Button enterButton;
+    private Button enterButton;
+
+    @FXML
+    private Button backButton;
+
     @FXML
     private TextField accountNumberfield;
 
@@ -31,22 +35,21 @@ public class DepositController {
     private TextField updatedBalancefield;
 
     @FXML
-    private Button backButton;
+    private Label messageLabel;
 
-
-
+    private Account selectedAccount;
 
     @FXML
     public void initialize() {
 
         currentBalancefield.setEditable(false);
         updatedBalancefield.setEditable(false);
+
+        messageLabel.setText("");
     }
 
-
-
     @FXML
-    private void handleconfirmButton() {
+    private void handleENTER() {
 
         try {
 
@@ -54,27 +57,71 @@ public class DepositController {
                     Integer.parseInt(
                             accountNumberfield.getText());
 
+            selectedAccount =
+                    AccountDAO.findAccount(
+                            accountNumber);
+
+            if (selectedAccount != null) {
+
+                currentBalancefield.setText(
+                        String.valueOf(
+                                selectedAccount.getBalance()));
+
+                messageLabel.setStyle(
+                        "-fx-text-fill: green;");
+
+                messageLabel.setText(
+                        "Account loaded successfully");
+
+            } else {
+
+                currentBalancefield.clear();
+                updatedBalancefield.clear();
+
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
+
+                messageLabel.setText(
+                        "Account not found");
+            }
+
+        } catch (Exception e) {
+
+            messageLabel.setStyle(
+                    "-fx-text-fill: red;");
+
+            messageLabel.setText(
+                    "Invalid account number");
+        }
+    }
+
+    @FXML
+    private void handleconfirmButton() {
+
+        try {
+
+            if (selectedAccount == null) {
+
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
+
+                messageLabel.setText(
+                        "Load an account first");
+
+                return;
+            }
+
             double depositAmount =
                     Double.parseDouble(
                             depositAmountfield.getText());
 
-            Account selectedAccount = null;
+            if (depositAmount <= 0) {
 
-            for (Account account :
-                    AccountController.getAccounts()) {
+                messageLabel.setStyle(
+                        "-fx-text-fill: red;");
 
-                if (account.getAccountNumber()
-                        == accountNumber) {
-
-                    selectedAccount = account;
-                    break;
-                }
-            }
-
-            if (selectedAccount == null) {
-
-                System.out.println(
-                        "Account not found");
+                messageLabel.setText(
+                        "Invalid deposit amount");
 
                 return;
             }
@@ -86,23 +133,35 @@ public class DepositController {
             selectedAccount.deposit(
                     depositAmount);
 
+            AccountDAO.updateBalance(
+                    selectedAccount.getAccountNumber(),
+                    selectedAccount.getBalance());
+
             updatedBalancefield.setText(
                     String.valueOf(
                             selectedAccount.getBalance()));
 
-            System.out.println(
-                    "Deposit Successful");
+            messageLabel.setStyle(
+                    "-fx-text-fill: green;");
 
-            System.out.println(
-                    "Current Balance: P"
-                            + selectedAccount.getBalance());
+            messageLabel.setText(
+                    "Deposit successful");
 
         } catch (NumberFormatException e) {
 
-            System.out.println(
+            messageLabel.setStyle(
+                    "-fx-text-fill: red;");
+
+            messageLabel.setText(
                     "Please enter valid numbers");
 
         } catch (Exception e) {
+
+            messageLabel.setStyle(
+                    "-fx-text-fill: red;");
+
+            messageLabel.setText(
+                    "Error processing deposit");
 
             e.printStackTrace();
         }
@@ -113,45 +172,25 @@ public class DepositController {
 
         try {
 
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dashboard.fxml"));
+            Parent root =
+                    FXMLLoader.load(
+                            getClass()
+                                    .getResource(
+                                            "/dashboard.fxml"));
 
-            Stage stage = (Stage)
-                    backButton.getScene().getWindow();
+            Stage stage =
+                    (Stage) backButton
+                            .getScene()
+                            .getWindow();
 
-            stage.setScene(new Scene(root));
+            stage.setScene(
+                    new Scene(root));
+
             stage.show();
 
         } catch (Exception e) {
 
             e.printStackTrace();
         }
-    }
-    private Account selectedAccount;
-
-    @FXML
-    private void handleENTER() {
-
-        int accountNumber =
-                Integer.parseInt(
-                        accountNumberfield.getText());
-
-        for(Account account :
-                AccountController.getAccounts()) {
-
-            if(account.getAccountNumber()
-                    == accountNumber) {
-
-                selectedAccount = account;
-
-                currentBalancefield.setText(
-                        String.valueOf(
-                                account.getBalance()));
-
-                return;
-            }
-        }
-
-        System.out.println("Account not found");
     }
 }
