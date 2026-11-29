@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DepositController">
+   <children>
+      <AnchorPane layoutX="7.0" prefHeight="400.0" prefWidth="593.0">
+         <children>
+            <TextField fx:id="currentBalancefield" editable="false" layoutX="204.0" layoutY="144.0" />
+            <TextField fx:id="depositAmountfield" layoutX="206.0" layoutY="210.0" />
+            <Label layoutX="265.0" layoutY="20.0" text="DEPOSIT" />
+            <Label layoutX="97.0" layoutY="148.0" text="currentBalance" />
+            <Label layoutX="93.0" layoutY="214.0" prefHeight="18.0" prefWidth="87.0" text="DepositAmount" />
+            <Button fx:id="depositButton" layoutX="364.0" layoutY="210.0" mnemonicParsing="false" onAction="#handleconfirmButton" text="DEPOSIT" />
+            <Label layoutX="96.0" layoutY="269.0" text="UpdatedBalance" />
+            <TextField fx:id="updatedBalancefield" editable="false" layoutX="191.0" layoutY="265.0" />
+            <Label layoutX="96.0" layoutY="105.0" text="AccountNumber" />
+            <TextField fx:id="accountNumberfield" layoutX="192.0" layoutY="101.0" />
+            <Button fx:id="backButton" layoutX="14.0" layoutY="361.0" mnemonicParsing="false" onAction="#handleBACK" text="BACK" />
+            <Button fx:id="enterButton" layoutX="342.0" layoutY="101.0" mnemonicParsing="false" onAction="#handleENTER" text="ENTER" />
+            <Label fx:id="messageLabel" layoutX="190.0" layoutY="334.0" text="Accont not found" />
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
